@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reminders Scheduler | CogniGym Caregiver Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo-icon">🧠</div>
+        <div class="brand-text">
+          <h2>CogniGym</h2>
+          <span>Caregiver Hub</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="dashboard.html">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="patient.html">
+            <span class="nav-icon">📈</span>
+            <span>Cognitive Trends</span>
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="reminders.html">
+            <span class="nav-icon">⏰</span>
+            <span>Reminders</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="memories.html">
+            <span class="nav-icon">🖼️</span>
+            <span>Memory Lane</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="alerts.html">
+            <span class="nav-icon">⚠️</span>
+            <span>Alerts & Safety</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">SS</div>
+        <div class="profile-info">
+          <h4>Sunita Sharma</h4>
+          <p>Primary Caregiver</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h1 style="font-size: 26px;">Voice-Guided Reminders</h1>
+          <p style="color: var(--text-secondary); font-size: 14px;">Schedule spoken medication, hydration, and meal alerts for Ram Ji's app</p>
+        </div>
+        <button class="btn btn-primary" id="openReminderModalBtn">
+          + Add New Reminder
+        </button>
+      </div>
+
+      <!-- Info Banner -->
+      <div class="glass-card" style="margin-bottom: 24px; padding: 18px 24px; display: flex; align-items: center; gap: 16px;">
+        <span style="font-size: 28px;">🔊</span>
+        <div style="flex: 1;">
+          <div style="font-weight: 600; font-size: 15px;">Automated Hindi Voice Delivery</div>
+          <div style="font-size: 13px; color: var(--text-secondary);">
+            Every reminder configured below is spoken aloud on the patient's device with clear, compassionate Hindi phrasing. Click "Test Voice 🔊" to preview.
+          </div>
+        </div>
+      </div>
+
+      <!-- Reminders Table -->
+      <div class="glass-card">
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Title</th>
+                <th>Due Time</th>
+                <th>Repeat Schedule</th>
+                <th>Voice Speech Preview</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="remindersTableBody">
+              <!-- Populated by reminders.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Reminder Modal -->
+  <div class="modal-overlay" id="reminderModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size: 18px;">Add New Reminder</h3>
+        <button id="closeReminderModalBtn" style="background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="reminderForm">
+          <div class="form-group">
+            <label class="form-label">Reminder Title</label>
+            <input type="text" id="remTitle" class="form-control" placeholder="e.g. Subah Ki BP Dawai" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select id="remCategory" class="form-control">
+                <option value="medicine">💊 Medicine</option>
+                <option value="water">💧 Hydration / Water</option>
+                <option value="meal">🍽️ Meal / Food</option>
+                <option value="exercise">🚶 Walk / Activity</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Time</label>
+              <input type="text" id="remTime" class="form-control" placeholder="09:00 AM" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Repeat</label>
+            <select id="remRepeat" class="form-control">
+              <option value="Daily">Daily</option>
+              <option value="Weekdays Only">Weekdays Only</option>
+              <option value="Once">Once</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Spoken Hindi Prompt (TTS)</label>
+            <textarea id="remVoiceText" class="form-control" rows="3" placeholder="Namaste Ram Ji, ab aapki dawai lene ka samay ho gaya hai."></textarea>
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-sm" id="testVoiceInputBtn">
+            Listen Preview 🔊
+          </button>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveReminderBtn">Save Reminder ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/reminders.js"></script>
+</body>
+</html>

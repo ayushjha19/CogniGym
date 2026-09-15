@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Dashboard | CogniGym Caregiver Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <!-- Chart.js for High-Precision Medical Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo-icon">🧠</div>
+        <div class="brand-text">
+          <h2>CogniGym</h2>
+          <span>Caregiver Hub</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active">
+          <a href="dashboard.html">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="patient.html">
+            <span class="nav-icon">📈</span>
+            <span>Cognitive Trends</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="reminders.html">
+            <span class="nav-icon">⏰</span>
+            <span>Reminders</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="memories.html">
+            <span class="nav-icon">🖼️</span>
+            <span>Memory Lane</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="alerts.html">
+            <span class="nav-icon">⚠️</span>
+            <span>Alerts & Safety</span>
+            <span class="nav-badge" id="sidebar-alert-badge">1</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">SS</div>
+        <div class="profile-info">
+          <h4>Sunita Sharma</h4>
+          <p>Primary Caregiver</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Navigation & Patient Selector -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button class="mobile-nav-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+          <div>
+            <h1 style="font-size: 26px;">Patient Overview</h1>
+            <p style="color: var(--text-secondary); font-size: 14px;">Daily cognitive telemetry & routine tracking</p>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 8px 16px; display: flex; align-items: center; gap: 10px;">
+            <span style="color: var(--text-muted); font-size: 13px;">Monitoring:</span>
+            <strong style="color: var(--text-primary); font-size: 15px;">Ram Kumar Ji (Age 72, Father)</strong>
+          </div>
+          <div class="badge badge-success" style="padding: 8px 14px; font-size: 13px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
+            Sync: Live Connected
+          </div>
+        </div>
+      </div>
+
+      <!-- Actionable Clinical Alert Banner -->
+      <div class="alert-banner" id="dashboard-alert-banner">
+        <span class="alert-icon">⚠️</span>
+        <div class="alert-content">
+          <div class="alert-title">Evening Hydration Unacknowledged Yesterday</div>
+          <div class="alert-desc">Patient did not confirm 5:00 PM water reminder yesterday. Re-prompt is scheduled today at 11:00 AM.</div>
+        </div>
+        <a href="alerts.html" class="btn btn-sm btn-secondary" style="color: var(--accent-warning); border-color: rgba(245, 158, 11, 0.4);">
+          Review Alert ➔
+        </a>
+      </div>
+
+      <!-- 4 KPI Metric Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Cognitive Score</span>
+            <div class="kpi-icon-wrapper icon-blue">🧠</div>
+          </div>
+          <div class="kpi-value" id="kpi-cognitive">78.5%</div>
+          <div class="kpi-footer">
+            <span class="trend-pill trend-up">↑ +6.5%</span>
+            <span>vs 14-day baseline</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Today's Session</span>
+            <div class="kpi-icon-wrapper icon-green">🎯</div>
+          </div>
+          <div class="kpi-value" id="kpi-session">3 / 3</div>
+          <div class="kpi-footer">
+            <span class="trend-pill trend-up">✓ 100% Done</span>
+            <span>All 3 games completed</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Engagement Index</span>
+            <div class="kpi-icon-wrapper icon-purple">⚡</div>
+          </div>
+          <div class="kpi-value" id="kpi-engagement" style="font-size: 26px; line-height: 1.2;">Attentive</div>
+          <div class="kpi-footer">
+            <span class="trend-pill trend-up">Active</span>
+            <span>Confidence score 0.85</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Medication Adherence</span>
+            <div class="kpi-icon-wrapper icon-amber">💊</div>
+          </div>
+          <div class="kpi-value" id="kpi-medication">100%</div>
+          <div class="kpi-footer">
+            <span class="trend-pill trend-up">On Time</span>
+            <span>2 of 2 taken today</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Column Layout -->
+      <div class="two-col-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 30px;">
+        <!-- Left Column: 7-Day Trend Chart & Activity Log -->
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- 7-Day Performance Chart -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">
+                  <span class="card-title-icon">📈</span>
+                  Cognitive Accuracy & Reaction Time (7 Days)
+                </h3>
+                <p class="card-subtitle">Daily associative memory score vs reaction speed in seconds</p>
+              </div>
+              <a href="patient.html" class="btn btn-sm btn-secondary">Detailed Analysis ➔</a>
+            </div>
+            <div style="height: 280px; position: relative;">
+              <canvas id="trendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Real-Time Activity Feed -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">
+                  <span class="card-title-icon">⚡</span>
+                  Today's Patient Activity Stream
+                </h3>
+                <p class="card-subtitle">Chronological events recorded from Patient Mobile App</p>
+              </div>
+              <span class="badge badge-info" id="activity-count-badge">4 Events</span>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Activity Event</th>
+                    <th>Time</th>
+                    <th>Result / Status</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="activityTableBody">
+                  <!-- Populated by dashboard.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Quick Reminders & Memory Lane Status -->
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- Quick Reminders Panel -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">
+                  <span class="card-title-icon">⏰</span>
+                  Today's Reminders
+                </h3>
+                <p class="card-subtitle">Voice-guided schedule</p>
+              </div>
+              <a href="reminders.html" class="btn btn-sm btn-primary">+ Add</a>
+            </div>
+
+            <div id="quickRemindersList" style="display: flex; flex-direction: column; gap: 12px;">
+              <!-- Populated by dashboard.js -->
+            </div>
+          </div>
+
+          <!-- Memory Lane Engagement Widget -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">
+                  <span class="card-title-icon">🖼️</span>
+                  Recent Memory Lane
+                </h3>
+                <p class="card-subtitle">Reminiscence therapy interaction</p>
+              </div>
+              <a href="memories.html" class="btn btn-sm btn-secondary">Manage</a>
+            </div>
+
+            <div style="background: #F8FAFC; border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--border-subtle);">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <span style="font-size: 32px;">📷</span>
+                <div>
+                  <h4 style="font-size: 15px;">Poti Ananya Ka 5th Birthday</h4>
+                  <p style="font-size: 12px; color: var(--text-muted);">Viewed by Ram Ji today • Positive reaction recorded</p>
+                </div>
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.4; margin-bottom: 12px;">
+                "Papa, ye Ananya ke 5th birthday ka photo hai. Aapne usko gudiya gift ki thi."
+              </p>
+              <div class="badge badge-success" style="font-size: 11px;">
+                ✓ Familiarity Confirmed (Haan, Yaad Hai)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/api.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

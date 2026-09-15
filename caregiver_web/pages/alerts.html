@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts & Clinical Interventions | CogniGym</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo-icon">🧠</div>
+        <div class="brand-text">
+          <h2>CogniGym</h2>
+          <span>Caregiver Hub</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="dashboard.html">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="patient.html">
+            <span class="nav-icon">📈</span>
+            <span>Cognitive Trends</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="reminders.html">
+            <span class="nav-icon">⏰</span>
+            <span>Reminders</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="memories.html">
+            <span class="nav-icon">🖼️</span>
+            <span>Memory Lane</span>
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="alerts.html">
+            <span class="nav-icon">⚠️</span>
+            <span>Alerts & Safety</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">SS</div>
+        <div class="profile-info">
+          <h4>Sunita Sharma</h4>
+          <p>Primary Caregiver</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div style="margin-bottom: 28px;">
+        <h1 style="font-size: 26px;">Actionable Safety & Telemetry Alerts</h1>
+        <p style="color: var(--text-secondary); font-size: 14px;">Automated detection of prolonged inactivity, medication drop-offs, and behavioral engagement shifts</p>
+      </div>
+
+      <!-- Alert Trigger Rules Documentation Card -->
+      <div class="glass-card" style="margin-bottom: 28px; padding: 20px 24px;">
+        <div class="card-header" style="margin-bottom: 12px;">
+          <h3 class="card-title" style="font-size: 16px;">
+            <span class="card-title-icon">🛡️</span>
+            Autonomous Monitoring Rules Active
+          </h3>
+          <span class="badge badge-success">Rules Engine Live</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; font-size: 13px; color: var(--text-secondary);">
+          <div>• <strong>Inactivity Check:</strong> Flags if no session within 36 hrs</div>
+          <div>• <strong>Engagement Shift:</strong> Triggers on >25% baseline drop</div>
+          <div>• <strong>Routine Memory:</strong> Detects sequential error spikes</div>
+          <div>• <strong>Compliance:</strong> Flags 2 consecutive missed reminders</div>
+        </div>
+      </div>
+
+      <!-- Active Alerts Feed -->
+      <div id="alertsContainer" style="display: flex; flex-direction: column; gap: 16px;">
+        <!-- Populated by alerts.js -->
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/alerts.js"></script>
+</body>
+</html>

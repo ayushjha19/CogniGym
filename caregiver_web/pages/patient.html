@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cognitive Trends & Clinical Telemetry | CogniGym</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo-icon">🧠</div>
+        <div class="brand-text">
+          <h2>CogniGym</h2>
+          <span>Caregiver Hub</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="dashboard.html">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="patient.html">
+            <span class="nav-icon">📈</span>
+            <span>Cognitive Trends</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="reminders.html">
+            <span class="nav-icon">⏰</span>
+            <span>Reminders</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="memories.html">
+            <span class="nav-icon">🖼️</span>
+            <span>Memory Lane</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="alerts.html">
+            <span class="nav-icon">⚠️</span>
+            <span>Alerts & Safety</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">SS</div>
+        <div class="profile-info">
+          <h4>Sunita Sharma</h4>
+          <p>Primary Caregiver</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h1 style="font-size: 26px;">Cognitive Domain Analytics</h1>
+          <p style="color: var(--text-secondary); font-size: 14px;">Multi-dimensional assessment compared against personal baseline</p>
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-secondary" onclick="window.print()">Print Clinical Report 🖨️</button>
+        </div>
+      </div>
+
+      <!-- Domain Radar + Summary Grid -->
+      <div class="two-col-layout" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px;">
+        <!-- Radar Chart Card -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">
+                <span class="card-title-icon">🎯</span>
+                Cognitive Domain Radar
+              </h3>
+              <p class="card-subtitle">Current vs Personal Baseline across 5 key areas</p>
+            </div>
+          </div>
+          <div style="height: 320px; position: relative;">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Domain Breakdown Cards -->
+        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">
+                  <span class="card-title-icon">📋</span>
+                  Domain Telemetry Summary
+                </h3>
+                <p class="card-subtitle">Objective measurements recorded during daily games</p>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <div>
+                  <div style="font-weight: 700; color: var(--text-primary);">Associative Memory (Memory Match)</div>
+                  <div style="font-size: 12.5px; color: var(--text-muted);">Cultural pair recognition & visual retention</div>
+                </div>
+                <span class="badge badge-success">82% (+10% vs Base)</span>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <div>
+                  <div style="font-weight: 700; color: var(--text-primary);">Visual Delayed Recall</div>
+                  <div style="font-size: 12.5px; color: var(--text-muted);">Short-term object recognition vs distractors</div>
+                </div>
+                <span class="badge badge-info">75% (+5% vs Base)</span>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <div>
+                  <div style="font-weight: 700; color: var(--text-primary);">Routine Sequencing (Executive Function)</div>
+                  <div style="font-size: 12.5px; color: var(--text-muted);">Morning living task sequence organization</div>
+                </div>
+                <span class="badge badge-success">88% (+10% vs Base)</span>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <div>
+                  <div style="font-weight: 700; color: var(--text-primary);">Reaction Velocity & Motor Focus</div>
+                  <div style="font-size: 12.5px; color: var(--text-muted);">Average touch reaction: 4.4 seconds</div>
+                </div>
+                <span class="badge badge-success">70% (Steady)</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px; padding: 14px 18px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: var(--radius-md); font-size: 13.5px; color: #065F46; line-height: 1.5;">
+            💡 <strong>Clinical Observation:</strong> Patient demonstrates highest retention in Routine Sequencing, reflecting strong preservation of procedural memories.
+          </div>
+        </div>
+      </div>
+
+      <!-- 30-Day Multi-Metric Longitudinal Chart -->
+      <div class="glass-card" style="margin-bottom: 28px;">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">
+              <span class="card-title-icon">📊</span>
+              30-Day Multi-Metric Longitudinal Progression
+            </h3>
+            <p class="card-subtitle">Tracking Accuracy, Reaction Velocity, and Engagement Signals over time</p>
+          </div>
+        </div>
+        <div style="height: 320px; position: relative;">
+          <canvas id="longitudinalChart"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/patient.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Lane Management | CogniGym Caregiver Portal</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo-icon">🧠</div>
+        <div class="brand-text">
+          <h2>CogniGym</h2>
+          <span>Caregiver Hub</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="dashboard.html">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="patient.html">
+            <span class="nav-icon">📈</span>
+            <span>Cognitive Trends</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="reminders.html">
+            <span class="nav-icon">⏰</span>
+            <span>Reminders</span>
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="memories.html">
+            <span class="nav-icon">🖼️</span>
+            <span>Memory Lane</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="alerts.html">
+            <span class="nav-icon">⚠️</span>
+            <span>Alerts & Safety</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar">SS</div>
+        <div class="profile-info">
+          <h4>Sunita Sharma</h4>
+          <p>Primary Caregiver</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h1 style="font-size: 26px;">Memory Lane Reminiscence Studio</h1>
+          <p style="color: var(--text-secondary); font-size: 14px;">Curate cherished family photos and personalized voice notes to stimulate autobiographical memory</p>
+        </div>
+        <button class="btn btn-primary" id="openMemoryModalBtn">
+          + Add New Memory Card
+        </button>
+      </div>
+
+      <!-- Clinical Insight Banner -->
+      <div class="glass-card" style="margin-bottom: 28px; padding: 18px 24px; display: flex; align-items: center; gap: 16px;">
+        <span style="font-size: 28px;">💡</span>
+        <div>
+          <div style="font-weight: 600; font-size: 15px;">Autobiographical Memory Stimulation</div>
+          <div style="font-size: 13px; color: var(--text-secondary);">
+            Familiar family voices and ancestral photographs activate emotional resilience, reducing agitation and anchoring episodic memory pathways.
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory Cards Grid -->
+      <div id="memoryGalleryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+        <!-- Populated by memories.js -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Memory Modal -->
+  <div class="modal-overlay" id="memoryModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size: 18px;">Add New Memory Card</h3>
+        <button id="closeMemoryModalBtn" style="background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="memoryForm">
+          <div class="form-group">
+            <label class="form-label">Photo Upload (Family or Landmark)</label>
+            <div style="border: 2px dashed var(--border-subtle); border-radius: var(--radius-md); padding: 28px; text-align: center; cursor: pointer; background: #F8FAFC;">
+              <span style="font-size: 32px;">📷</span>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">Click to select or drag & drop photo (JPG, PNG)</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Memory Title</label>
+            <input type="text" id="memTitle" class="form-control" placeholder="e.g. Ramesh Ki Shaadi in Udaipur" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label">Relationship / Tag</label>
+              <input type="text" id="memRelationship" class="form-control" placeholder="e.g. Poti Ananya" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date or Year</label>
+              <input type="text" id="memDate" class="form-control" placeholder="e.g. November 2020">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Story / Context Description</label>
+            <textarea id="memDescription" class="form-control" rows="2" placeholder="Hum sab Udaipur gaye the..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Spoken Voice Note (Caregiver Audio)</label>
+            <textarea id="memAudioNote" class="form-control" rows="2" placeholder="Papa, ye Udaipur ka photo hai jahan hum sabne khoob mithai khayi thi."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelMemoryModalBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveMemoryBtn">Add to Memory Lane ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/memories.js"></script>
+</body>
+</html>

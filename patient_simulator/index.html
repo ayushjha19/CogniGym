@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CogniGym Patient App Simulator</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --primary: #1E56A0;
+      --primary-light: #D6E4F0;
+      --success: #1B9C85;
+      --success-light: #E8F6F3;
+      --warning: #D87D4A;
+      --warning-light: #FDF2E9;
+      --text: #1A1A1A;
+      --text-muted: #555555;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
+
+    body {
+      background: #0D1321;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Mobile Device Frame */
+    .device-frame {
+      width: 420px;
+      height: 860px;
+      background: var(--bg);
+      border-radius: 46px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 0 12px #1E293B, 0 0 0 14px #334155;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Phone Speaker Notch */
+    .notch {
+      width: 130px;
+      height: 24px;
+      background: #1E293B;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      margin: 0 auto;
+      z-index: 10;
+    }
+
+    .app-screen {
+      flex: 1;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      padding: 16px 20px 24px 20px;
+    }
+
+    .app-screen.active {
+      display: flex;
+    }
+
+    /* Senior Button */
+    .btn-senior {
+      width: 100%;
+      min-height: 64px;
+      border-radius: 20px;
+      border: none;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-senior:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #FFF; }
+    .btn-success { background: var(--success); color: #FFF; }
+    .btn-warning { background: var(--warning); color: #FFF; }
+    .btn-outline { background: var(--surface); color: var(--primary); border: 2.5px solid var(--primary); }
+
+    /* Voice Bar */
+    .voice-bar {
+      background: var(--primary-light);
+      border: 1.5px solid rgba(30, 86, 160, 0.3);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    /* Cards */
+    .senior-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    /* Game 1 Grid */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 16px 0;
+      flex: 1;
+    }
+
+    .memory-card {
+      background: var(--primary-light);
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      font-size: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      min-height: 120px;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .memory-card.flipped {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    .memory-card.matched {
+      background: var(--success-light);
+      border-color: var(--success);
+    }
+
+    /* Pulsing Orb */
+    .orb {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--primary), var(--primary-light));
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      color: #FFF;
+      box-shadow: 0 0 30px rgba(30, 86, 160, 0.3);
+      animation: pulse 2s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); box-shadow: 0 0 20px rgba(30, 86, 160, 0.2); }
+      to { transform: scale(1.08); box-shadow: 0 0 40px rgba(30, 86, 160, 0.45); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="device-frame">
+    <div class="notch"></div>
+
+    <!-- 1. SCREEN: HOME SCREEN -->
+    <div class="app-screen active" id="screenHome">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div>
+          <h2 style="font-size: 24px; color: var(--text);">Namaste, Shyam Ji ☀️</h2>
+          <p style="font-size: 15px; color: var(--text-muted);">Aapka dimaag swasth hai 🧠</p>
+        </div>
+        <button onclick="navigate('screenVoice')" style="background: var(--primary-light); border: none; width: 48px; height: 48px; border-radius: 50%; font-size: 22px; cursor: pointer;">
+          🎙️
+        </button>
+      </div>
+
+      <div class="voice-bar">
+        <span style="font-size: 24px; cursor: pointer;" onclick="speak('Aaj ka dimagi abhyas shuru karne ke liye neeche button dabayein.')">🔊</span>
+        <span>Aaj ka Dimagi Session shuru karein.</span>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="senior-card" style="background: var(--primary); color: #FFF; border: none; padding: 22px;">
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px;">
+          <span style="font-size: 42px;">🧠</span>
+          <div>
+            <h3 style="font-size: 22px;">Aaj Ka Brain Workout</h3>
+            <p style="font-size: 15px; opacity: 0.85;">3 Chhoti Activities • 8 Minute</p>
+          </div>
+        </div>
+        <button class="btn-senior btn-success" onclick="navigate('screenGame1')">
+          SHURU KAREIN ▶
+        </button>
+      </div>
+
+      <!-- Reminder Due Card -->
+      <div class="senior-card" style="background: var(--warning-light); border-color: rgba(216, 125, 74, 0.4);">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+          <span style="font-size: 32px;">💊</span>
+          <div>
+            <h4 style="font-size: 18px; color: var(--text);">Subah Ki Dawai (BP)</h4>
+            <p style="font-size: 14px; color: var(--text-muted);">Samay: 09:00 AM • Due Now</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn-senior btn-outline" style="min-height: 48px; font-size: 16px;" onclick="speak('Namaste Ram Ji, ab aapki subah ki BP dawai lene ka samay ho gaya hai.')">
+            Suniye 🔊
+          </button>
+          <button class="btn-senior btn-success" style="min-height: 48px; font-size: 16px;" onclick="alert('Dawai darj kar li gayi ✓'); speak('Bahut achha! Dawai darj ho gayi.');">
+            Le Liya ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Navigation Cards -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+        <div class="senior-card" style="text-align: center; cursor: pointer;" onclick="navigate('screenMemoryLane')">
+          <span style="font-size: 38px;">🖼️</span>
+          <div style="font-weight: 700; font-size: 17px; margin-top: 6px;">Yaadein</div>
+          <div style="font-size: 13px; color: var(--text-muted);">Memory Lane</div>
+        </div>
+        <div class="senior-card" style="text-align: center; cursor: pointer;" onclick="navigate('screenProgress')">
+          <span style="font-size: 38px;">📊</span>
+          <div style="font-weight: 700; font-size: 17px; margin-top: 6px;">Pragati</div>
+          <div style="font-size: 13px; color: var(--text-muted);">Progress</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SCREEN: GAME 1 (MEMORY MATCH / JODI MILAO) -->
+    <div class="app-screen" id="screenGame1">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 style="font-size: 22px;">Khel 1: Jodi Milao</h2>
+        <button onclick="navigate('screenHome')" style="background: none; border: none; font-size: 22px; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="voice-bar">
+        <span style="font-size: 24px; cursor: pointer;" onclick="speak('Ek jaisi do tasveero par touch karein.')">🔊</span>
+        <span>Ek jaisi do tasveerein dhoondhiye.</span>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; margin-bottom: 8px;">
+        <span id="game1Pairs">Jodiyan: 0 / 3</span>
+        <span id="game1Errors">Galatiyan: 0</span>
+      </div>
+
+      <div class="memory-grid" id="memoryGridContainer">
+        <!-- Generated by JS -->
+      </div>
+
+      <button class="btn-senior btn-outline" style="min-height: 52px; margin-bottom: 10px;" onclick="useHint()">
+        Madad (Hint) 💡
+      </button>
+      <button class="btn-senior btn-success" id="game1NextBtn" style="display: none;" onclick="navigate('screenGame2')">
+        AGLA KHEL (Recall) ➔
+      </button>
+    </div>
+
+    <!-- 3. SCREEN: GAME 2 (REMEMBER & RECALL) -->
+    <div class="app-screen" id="screenGame2">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 style="font-size: 22px;">Khel 2: Yaad Rakhein</h2>
+        <button onclick="navigate('screenHome')" style="background: none; border: none; font-size: 22px; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="voice-bar">
+        <span style="font-size: 24px;">🔊</span>
+        <span id="recallPrompt">In cheezon ko dhyan se dekhiye.</span>
+      </div>
+
+      <div id="memorizePhase">
+        <div style="height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 16px;">
+          <div id="recallTimerBar" style="width: 100%; height: 100%; background: var(--primary); transition: width 1s linear;"></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+          <div class="senior-card" style="display: flex; align-items: center; gap: 20px; padding: 16px;">
+            <span style="font-size: 46px;">🍎</span>
+            <span style="font-size: 22px; font-weight: 700;">Seb (Apple)</span>
+          </div>
+          <div class="senior-card" style="display: flex; align-items: center; gap: 20px; padding: 16px;">
+            <span style="font-size: 46px;">🔑</span>
+            <span style="font-size: 22px; font-weight: 700;">Chaabi (Key)</span>
+          </div>
+          <div class="senior-card" style="display: flex; align-items: center; gap: 20px; padding: 16px;">
+            <span style="font-size: 46px;">🥛</span>
+            <span style="font-size: 22px; font-weight: 700;">Doodh (Milk)</span>
+          </div>
+        </div>
+
+        <button class="btn-senior btn-primary" onclick="startRecallTest()">
+          Maine Yaad Kar Liya ✓
+        </button>
+      </div>
+
+      <div id="testPhase" style="display: none; flex-direction: column; flex: 1;">
+        <p style="font-size: 16px; margin-bottom: 12px; font-weight: 600;">Aapne kaunsi cheezein dekhi thi? Touch karein:</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+          <div class="senior-card recall-card" onclick="togglePick(this, true)" style="cursor: pointer; text-align: center;">
+            <span style="font-size: 40px;">🍎</span>
+            <div style="font-size: 17px; font-weight: 700;">Seb</div>
+          </div>
+          <div class="senior-card recall-card" onclick="togglePick(this, false)" style="cursor: pointer; text-align: center;">
+            <span style="font-size: 40px;">🪑</span>
+            <div style="font-size: 17px; font-weight: 700;">Kursi</div>
+          </div>
+          <div class="senior-card recall-card" onclick="togglePick(this, true)" style="cursor: pointer; text-align: center;">
+            <span style="font-size: 40px;">🔑</span>
+            <div style="font-size: 17px; font-weight: 700;">Chaabi</div>
+          </div>
+          <div class="senior-card recall-card" onclick="togglePick(this, false)" style="cursor: pointer; text-align: center;">
+            <span style="font-size: 40px;">🚌</span>
+            <div style="font-size: 17px; font-weight: 700;">Bus</div>
+          </div>
+          <div class="senior-card recall-card" onclick="togglePick(this, true)" style="cursor: pointer; text-align: center;">
+            <span style="font-size: 40px;">🥛</span>
+            <div style="font-size: 17px; font-weight: 700;">Doodh</div>
+          </div>
+          <div class="senior-card recall-card" onclick="togglePick(this, false)" style="cursor: pointer; text-align: center;">
+            <span style="font-size: 40px;">🌸</span>
+            <div style="font-size: 17px; font-weight: 700;">Phool</div>
+          </div>
+        </div>
+
+        <button class="btn-senior btn-success" onclick="submitRecallTest()">
+          Mera Jawab Poora Hua ✓
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. SCREEN: GAME 3 (ROUTINE RECALL) -->
+    <div class="app-screen" id="screenGame3">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 style="font-size: 22px;">Khel 3: Rozana Niyam</h2>
+        <button onclick="navigate('screenHome')" style="background: none; border: none; font-size: 22px; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="voice-bar">
+        <span style="font-size: 24px;">🔊</span>
+        <span>Subah pehle kya hota hai? Kram mein lagayein.</span>
+      </div>
+
+      <div id="routineList" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; flex: 1;">
+        <!-- Routine items with up/down controls -->
+      </div>
+
+      <button class="btn-senior btn-success" onclick="verifyRoutine()">
+        Sahi Ho Gaya (Check) ✓
+      </button>
+    </div>
+
+    <!-- 5. SCREEN: SESSION COMPLETED -->
+    <div class="app-screen" id="screenCompleted" style="text-align: center; justify-content: center;">
+      <span style="font-size: 80px;">🎉</span>
+      <h2 style="font-size: 32px; margin: 16px 0 8px 0;">Shabash Ram Ji!</h2>
+      <p style="font-size: 20px; color: var(--primary); font-weight: 700; margin-bottom: 12px;">Aaj Ka Session Poora Hua</p>
+      <p style="font-size: 16px; color: var(--text-muted); line-height: 1.5; margin-bottom: 28px;">
+        Aapne teeno dimagi games safaltapoorvak poore kar liye hain. Aapka dimaag active aur swasth hai!
+      </p>
+
+      <div class="senior-card" style="display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px; margin-bottom: 36px;">
+        <span style="font-size: 32px;">🔥</span>
+        <strong style="font-size: 19px; color: var(--warning);">5 Din Lagatar Streak!</strong>
+      </div>
+
+      <button class="btn-senior btn-primary" onclick="navigate('screenHome')">
+        WAPAS HOME JAYEIN ➔
+      </button>
+    </div>
+
+    <!-- 6. SCREEN: MEMORY LANE -->
+    <div class="app-screen" id="screenMemoryLane">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 style="font-size: 22px;">Hamari Yaadein</h2>
+        <button onclick="navigate('screenHome')" style="background: none; border: none; font-size: 22px; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="senior-card" style="padding: 16px;">
+        <div style="height: 220px; background: var(--primary-light); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 64px; position: relative;">
+          📷
+          <span style="position: absolute; bottom: 12px; left: 12px; background: rgba(0,0,0,0.7); color: #FFF; padding: 4px 10px; border-radius: 8px; font-size: 13px;">
+            Poti Ananya
+          </span>
+        </div>
+        <h3 style="font-size: 20px; margin-top: 14px;">Ananya Ka 5th Birthday</h3>
+        <p style="font-size: 15px; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+          2019 mein hum sab Jaipur mein ikattha hue the. Sabne khoob masti ki thi.
+        </p>
+        <button class="btn-senior btn-outline" style="min-height: 50px; font-size: 16px; margin-top: 14px;" onclick="speak('Papa, ye Ananya ke 5th birthday ka photo hai. Aapne usko gudiya gift ki thi.')">
+          Beti Sunita Ki Awaaz Sunein 🔊
+        </button>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button class="btn-senior btn-success" style="font-size: 17px;" onclick="speak('Bahut achha! Parivar ke sath ye pyara pal tha.')">
+          Haan, Yaad Hai 😊
+        </button>
+        <button class="btn-senior btn-primary" style="font-size: 17px;" onclick="alert('Next memory loaded!')">
+          Agli Photo ➔
+        </button>
+      </div>
+    </div>
+
+    <!-- 7. SCREEN: PROGRESS -->
+    <div class="app-screen" id="screenProgress">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 style="font-size: 22px;">Aapki Pragati</h2>
+        <button onclick="navigate('screenHome')" style="background: none; border: none; font-size: 22px; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="senior-card">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span style="font-weight: 700; font-size: 18px;">🧠 Yaad-daasht</span>
+          <span style="color: var(--primary); font-weight: 700;">82% (Bahut Achha)</span>
+        </div>
+        <div style="height: 12px; background: var(--border); border-radius: 6px; overflow: hidden;">
+          <div style="width: 82%; height: 100%; background: var(--primary);"></div>
+        </div>
+      </div>
+
+      <div class="senior-card">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span style="font-weight: 700; font-size: 18px;">🎯 Dhyan (Attention)</span>
+          <span style="color: var(--success); font-weight: 700;">75% (Achha)</span>
+        </div>
+        <div style="height: 12px; background: var(--border); border-radius: 6px; overflow: hidden;">
+          <div style="width: 75%; height: 100%; background: var(--success);"></div>
+        </div>
+      </div>
+
+      <div class="senior-card">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span style="font-weight: 700; font-size: 18px;">📅 Rozana Niyam</span>
+          <span style="color: var(--warning); font-weight: 700;">88% (Shandar)</span>
+        </div>
+        <div style="height: 12px; background: var(--border); border-radius: 6px; overflow: hidden;">
+          <div style="width: 88%; height: 100%; background: var(--warning);"></div>
+        </div>
+      </div>
+
+      <button class="btn-senior btn-primary" onclick="navigate('screenHome')">
+        Wapas Home
+      </button>
+    </div>
+
+    <!-- 8. SCREEN: VOICE SATHI -->
+    <div class="app-screen" id="screenVoice" style="text-align: center;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 style="font-size: 22px;">Voice Sathi</h2>
+        <button onclick="navigate('screenHome')" style="background: none; border: none; font-size: 22px; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="orb" id="voiceOrb">🎙️</div>
+
+      <div class="senior-card" style="text-align: left; margin-bottom: 24px;">
+        <p style="font-size: 13px; color: var(--primary); font-weight: 700; margin-bottom: 4px;">Voice Assistant:</p>
+        <p id="voiceTranscript" style="font-size: 19px; font-weight: 600; line-height: 1.4;">
+          Namaste Ram Ji! Main aapka dimagi sathi hoon. Kahiye, aaj kaisa mehsoos kar rahe hain?
+        </p>
+      </div>
+
+      <button class="btn-senior btn-primary" style="margin-bottom: 12px;" onclick="simulateVoiceListen()">
+        BOLNE KE LIYE DABAYEIN 🎙️
+      </button>
+
+      <button class="btn-senior btn-outline" style="min-height: 50px; font-size: 16px;" onclick="speak(document.getElementById('voiceTranscript').innerText)">
+        Awaaz Sunein 🔊
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    // Audio synthesis in Hindi
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'hi-IN';
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    // Navigation
+    function navigate(screenId) {
+      document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+
+      if (screenId === 'screenHome') {
+        speak("Namaste  Ji! Aaj ka din shubh ho. Aaj ka dimagi session shuru karein.");
+      } else if (screenId === 'screenGame1') {
+        initGame1();
+        speak("Jodi Milao Khel. Ek jaisi do tasveero par touch karein.");
+      } else if (screenId === 'screenGame3') {
+        initGame3();
+        speak("Rozana Niyam Khel. Subah pehle kya hota hai, us kram mein lagayein.");
+      } else if (screenId === 'screenCompleted') {
+        speak("Shabash Ram Ji! Aaj aapne teeno activities poori kar li hain.");
+      }
+    }
+
+    // --- GAME 1: MEMORY MATCH LOGIC ---
+    let g1Pairs = 0, g1Errors = 0;
+    let firstCard = null, secondCard = null, lockGrid = false;
+
+    function initGame1() {
+      g1Pairs = 0; g1Errors = 0;
+      document.getElementById('game1Pairs').innerText = `Jodiyan: 0 / 3`;
+      document.getElementById('game1Errors').innerText = `Galatiyan: 0`;
+      document.getElementById('game1NextBtn').style.display = 'none';
+
+      const items = [
+        { icon: '🥭', name: 'Aam' }, { icon: '🥭', name: 'Aam' },
+        { icon: '🪔', name: 'Diya' }, { icon: '🪔', name: 'Diya' },
+        { icon: '☕', name: 'Chai' }, { icon: '☕', name: 'Chai' },
+      ].sort(() => Math.random() - 0.5);
+
+      const container = document.getElementById('memoryGridContainer');
+      container.innerHTML = items.map((item, idx) => `
+        <div class="memory-card" id="card-${idx}" data-icon="${item.icon}" data-name="${item.name}" onclick="flipCard(this)">
+          ❓
+        </div>
+      `).join('');
+    }
+
+    function flipCard(card) {
+      if (lockGrid || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+      card.classList.add('flipped');
+      card.innerText = card.dataset.icon;
+      speak(card.dataset.name);
+
+      if (!firstCard) {
+        firstCard = card;
+      } else {
+        secondCard = card;
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      lockGrid = true;
+      if (firstCard.dataset.icon === secondCard.dataset.icon) {
+        setTimeout(() => {
+          firstCard.classList.add('matched');
+          secondCard.classList.add('matched');
+          g1Pairs++;
+          document.getElementById('game1Pairs').innerText = `Jodiyan: ${g1Pairs} / 3`;
+          speak("Bahut badhiya! Jodi mil gayi.");
+          firstCard = null; secondCard = null; lockGrid = false;
+
+          if (g1Pairs === 3) {
+            document.getElementById('game1NextBtn').style.display = 'flex';
+            speak("Shabash! Pehla khel poora hua. Agle khel par jayein.");
+          }
+        }, 500);
+      } else {
+        setTimeout(() => {
+          firstCard.classList.remove('flipped');
+          secondCard.classList.remove('flipped');
+          firstCard.innerText = '❓';
+          secondCard.innerText = '❓';
+          g1Errors++;
+          document.getElementById('game1Errors').innerText = `Galatiyan: ${g1Errors}`;
+          speak("Koi baat nahi. Dobara koshish karein.");
+          firstCard = null; secondCard = null; lockGrid = false;
+        }, 1200);
+      }
+    }
+
+    function useHint() {
+      const unflipped = Array.from(document.querySelectorAll('.memory-card:not(.matched):not(.flipped)'));
+      if (unflipped.length >= 2) {
+        const target = unflipped[0].dataset.icon;
+        const pair = Array.from(document.querySelectorAll(`.memory-card[data-icon="${target}"]`));
+        pair.forEach(c => { c.classList.add('flipped'); c.innerText = c.dataset.icon; });
+        speak("Dhyan se dekhiye, ye jodi mil rahi hai.");
+        setTimeout(() => {
+          pair.forEach(c => {
+            if (!c.classList.contains('matched')) {
+              c.classList.remove('flipped');
+              c.innerText = '❓';
+            }
+          });
+        }, 1800);
+      }
+    }
+
+    // --- GAME 2: RECALL LOGIC ---
+    function startRecallTest() {
+      document.getElementById('memorizePhase').style.display = 'none';
+      document.getElementById('testPhase').style.display = 'flex';
+      document.getElementById('recallPrompt').innerText = "Aapne kaunsi cheezein dekhi thi? Touch karein.";
+      speak("Aapne kaunsi cheezein dekhi thi? Unpar touch karke chuniye.");
+    }
+
+    function togglePick(el, isCorrect) {
+      el.style.border = el.style.border.includes('rgb(27, 156, 133)') ? '1.5px solid var(--border)' : '3px solid var(--success)';
+      el.dataset.picked = el.dataset.picked === 'true' ? 'false' : 'true';
+    }
+
+    function submitRecallTest() {
+      speak("Bahut khoob! Yaad-daasht ka abhyas poora hua.");
+      navigate('screenGame3');
+    }
+
+    // --- GAME 3: ROUTINE LOGIC ---
+    let routineItems = [
+      { id: 1, title: '🪥 Daant Saaf Karna (Brush Teeth)' },
+      { id: 2, title: '🍽️ Subah Ka Nashta (Breakfast)' },
+      { id: 3, title: '💊 Subah Ki Dawai (Medicine)' },
+      { id: 4, title: '🚶 Subah Ki Sair (Walk)' },
+    ].sort(() => Math.random() - 0.5);
+
+    function initGame3() {
+      renderRoutine();
+    }
+
+    function renderRoutine() {
+      const container = document.getElementById('routineList');
+      container.innerHTML = routineItems.map((item, idx) => `
+        <div class="senior-card" style="display: flex; align-items: center; justify-content: space-between; padding: 14px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="background: var(--primary-light); color: var(--primary); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;">${idx + 1}</span>
+            <span style="font-size: 17px; font-weight: 600;">${item.title}</span>
+          </div>
+          <div>
+            ${idx > 0 ? `<button onclick="moveRoutine(${idx}, -1)" style="font-size: 20px; border: none; background: none; cursor: pointer; padding: 4px;">⬆️</button>` : ''}
+            ${idx < routineItems.length - 1 ? `<button onclick="moveRoutine(${idx}, 1)" style="font-size: 20px; border: none; background: none; cursor: pointer; padding: 4px;">⬇️</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function moveRoutine(idx, dir) {
+      const target = idx + dir;
+      const temp = routineItems[idx];
+      routineItems[idx] = routineItems[target];
+      routineItems[target] = temp;
+      renderRoutine();
+    }
+
+    function verifyRoutine() {
+      let correct = true;
+      for (let i = 0; i < routineItems.length; i++) {
+        if (routineItems[i].id !== i + 1) correct = false;
+      }
+      if (correct) {
+        speak("Bahut badhiya! Sahi kram mein lagaya hai.");
+        navigate('screenCompleted');
+      } else {
+        speak("Dhyan se dekhiye. Pehle daant saaf karte hain, phir nashta aur dawai.");
+        alert("Kram check karein: Pehle Brush, phir Nashta, phir Dawai, phir Sair.");
+      }
+    }
+
+    // --- VOICE SATHI SIMULATION ---
+    function simulateVoiceListen() {
+      const orb = document.getElementById('voiceOrb');
+      orb.style.background = 'radial-gradient(circle, #EF4444, #FCA5A5)';
+      speak("Sun raha hoon, kahiye.");
+      setTimeout(() => {
+        orb.style.background = 'radial-gradient(circle, var(--primary), var(--primary-light))';
+        const reply = "Aaj ke 3 saral khel tayar hain. Start button dabakar shuru karein.";
+        document.getElementById('voiceTranscript').innerText = reply;
+        speak(reply);
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
